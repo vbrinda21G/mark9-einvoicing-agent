@@ -1,0 +1,67 @@
+_schema-version: '3.3'
+ID: mark9-einvoicing-agent
+version: 1.0.0
+
+modules:
+  - name: mark9-einvoicing-srv
+    type: nodejs
+    path: .
+    parameters:
+      memory: 512M
+      disk-quota: 1G
+      instances: 1
+      buildpack: nodejs_buildpack
+      command: npm start
+      routes:
+        - route: ${default-url}
+    build-parameters:
+      builder: npm
+      ignore:
+        - node_modules/
+        - db/demo.sqlite
+        - test/
+        - reference/
+        - '*.mtar'
+    provides:
+      - name: srv-api
+        properties:
+          url: ${default-url}
+    requires:
+      - name: mark9-einvoicing-uaa
+    properties:
+      CDS_ENV: production
+      NODE_ENV: production
+      CDS_CONFIG: '{"requires":{"db":{"kind":"sqlite","credentials":{"database":"db/demo.sqlite"}},"auth":{"kind":"xsuaa"}}}'
+      NODE_OPTIONS: --max_old_space_size=384
+
+  - name: mark9-einvoicing-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+      instances: 1
+      buildpack: nodejs_buildpack
+      routes:
+        - route: ${default-url}
+    build-parameters:
+      builder: npm
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: '~{url}'
+          forwardAuthToken: true
+      - name: mark9-einvoicing-uaa
+
+resources:
+  - name: mark9-einvoicing-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: mark9-einvoicing-agent
+        tenant-mode: dedicated

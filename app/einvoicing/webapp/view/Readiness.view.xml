@@ -1,0 +1,20 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Customer Peppol Readiness" class="workspacePage">
+    <subHeader><Toolbar><SearchField id="readinessSearch" placeholder="Search customer, UEN or participant" width="24rem" liveChange="onSearch"/><ToolbarSpacer/><ObjectStatus text="Eligibility verification is simulated" state="Information"/></Toolbar></subHeader>
+    <content><VBox class="pageContent"><MessageStrip text="Status distinguishes eligible, unsupported capability, not registered, not verified, unavailable, and missing or ambiguous participant mapping." type="Information" showIcon="true"/><OverflowToolbar><Button text="Verify selected" icon="sap-icon://sys-enter-2" press="onAction"/><Button text="Verify all customers" icon="sap-icon://synchronize" press="onAction"/></OverflowToolbar>
+      <table:Table id="readinessTable" rows="{work>/rows}" selectionMode="MultiToggle" selectionBehavior="RowSelector" visibleRowCount="18" alternateRowColors="true">
+        <table:columns>
+          <table:Column width="11rem"><Label text="Customer number"/><table:template><Text text="{work>customerNumber}"/></table:template></table:Column>
+          <table:Column width="18rem"><Label text="Customer name"/><table:template><Text text="{work>name}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="UEN · fictional"/><table:template><Text text="{work>uen}"/></table:template></table:Column>
+          <table:Column width="15rem"><Label text="Peppol Participant ID"/><table:template><Text text="{work>participantID}"/></table:template></table:Column>
+          <table:Column width="17rem"><Label text="Readiness status"/><table:template><ObjectStatus text="{work>registrationStatus}" state="{work>readinessState}"/></table:template></table:Column>
+          <table:Column width="14rem"><Label text="Invoice capability"/><table:template><Text text="{work>documentCapability}"/></table:template></table:Column>
+          <table:Column width="15rem"><Label text="Last verification"/><table:template><Text text="{work>lastVerificationAt}"/></table:template></table:Column>
+          <table:Column width="11rem" hAlign="End"><Label text="Pending invoices"/><table:template><Text text="{work>pendingCount}"/></table:template></table:Column>
+          <table:Column width="13rem" hAlign="End"><Label text="Pending value SGD"/><table:template><Text text="{work>pendingValue}"/></table:template></table:Column>
+        </table:columns>
+      </table:Table>
+    </VBox></content>
+  </Page>
+</mvc:View>

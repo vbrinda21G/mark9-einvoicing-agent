@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a6ed1">
+  <title>Mark9 Electronic Invoice Management Agent</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script id="sap-ui-bootstrap" src="https://ui5.sap.com/1.136.0/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon" data-sap-ui-async="true" data-sap-ui-compat-version="edge"
+    data-sap-ui-on-init="module:mark9/einvoicing/Component" data-sap-ui-resource-roots='{"mark9.einvoicing":"./"}'
+    data-sap-ui-libs="sap.m,sap.f,sap.tnt,sap.ui.layout,sap.ui.table" data-sap-ui-frame-options="trusted"></script>
+</head>
+<body class="sapUiBody" id="content">
+  <div id="appLoading" style="font:16px sans-serif;color:#456;padding:2rem">Loading Mark9 demo…</div>
+  <script type="module">
+    sap.ui.require(["sap/ui/core/Component"], Component => {
+      Component.create({ name: "mark9.einvoicing", manifest: true, async: true, componentData: {} }).then(component => {
+        document.getElementById("appLoading")?.remove();
+        sap.ui.require(["sap/ui/core/ComponentContainer"], ComponentContainer => {
+          new ComponentContainer({ component, height: "100%", width: "100%" }).placeAt("content");
+        });
+      }).catch(error => {
+        const loading = document.getElementById("appLoading");
+        if (loading) loading.textContent = `Unable to start the application: ${error.message}`;
+        console.error(error);
+      });
+    });
+  </script>
+</body>
+</html>

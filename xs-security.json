@@ -1,0 +1,23 @@
+{
+  "xsappname": "mark9-einvoicing-agent",
+  "tenant-mode": "dedicated",
+  "description": "Mark9 Electronic Invoice Management Agent demo roles",
+  "scopes": [
+    { "name": "$XSAPPNAME.FinanceViewer", "description": "View invoices, dashboard, audit, and assistant" },
+    { "name": "$XSAPPNAME.FinanceUser", "description": "Process outbound customer invoices and verify customers" },
+    { "name": "$XSAPPNAME.APProcessor", "description": "Validate and route inbound supplier invoices" },
+    { "name": "$XSAPPNAME.DemoAdmin", "description": "Maintain rules and control demo scenarios" }
+  ],
+  "role-templates": [
+    { "name": "FinanceViewer", "description": "Finance read-only user", "scope-references": ["$XSAPPNAME.FinanceViewer"] },
+    { "name": "FinanceUser", "description": "Accounts receivable user", "scope-references": ["$XSAPPNAME.FinanceViewer", "$XSAPPNAME.FinanceUser"] },
+    { "name": "APProcessor", "description": "Accounts payable processor", "scope-references": ["$XSAPPNAME.FinanceViewer", "$XSAPPNAME.APProcessor"] },
+    { "name": "DemoAdmin", "description": "Demonstration administrator", "scope-references": ["$XSAPPNAME.FinanceViewer", "$XSAPPNAME.FinanceUser", "$XSAPPNAME.APProcessor", "$XSAPPNAME.DemoAdmin"] }
+  ],
+  "role-collections": [
+    { "name": "Mark9 Finance Viewer", "description": "Read-only access", "role-template-references": ["$XSAPPNAME.FinanceViewer"] },
+    { "name": "Mark9 Finance User", "description": "Outbound finance operations", "role-template-references": ["$XSAPPNAME.FinanceUser"] },
+    { "name": "Mark9 AP Processor", "description": "Inbound invoice operations", "role-template-references": ["$XSAPPNAME.APProcessor"] },
+    { "name": "Mark9 Demo Administrator", "description": "Demo configuration and reset", "role-template-references": ["$XSAPPNAME.DemoAdmin"] }
+  ]
+}

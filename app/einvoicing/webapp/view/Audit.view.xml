@@ -1,0 +1,17 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Transaction Audit Trail" class="workspacePage">
+    <subHeader><Toolbar><SearchField id="auditSearch" placeholder="Invoice, event, actor, correlation ID" width="26rem" liveChange="onSearch"/><ToolbarSpacer/><Button text="Refresh" icon="sap-icon://refresh" press="onRefresh"/></Toolbar></subHeader>
+    <content><VBox class="pageContent"><MessageStrip text="Audit records are generated for simulated integration and user actions. Correlation IDs are unique demo references." type="Information" showIcon="true"/><table:Table id="auditTable" rows="{work>/rows}" visibleRowCount="20" alternateRowColors="true">
+      <table:columns>
+        <table:Column width="12rem"><Label text="Timestamp"/><table:template><Text text="{work>createdAt}"/></table:template></table:Column>
+        <table:Column width="19rem"><Label text="Event"/><table:template><Text text="{work>eventType}"/></table:template></table:Column>
+        <table:Column width="14rem"><Label text="Entity"/><table:template><Text text="{work>entityType}"/></table:template></table:Column>
+        <table:Column width="12rem"><Label text="Invoice"/><table:template><Text text="{work>invoiceNumber}"/></table:template></table:Column>
+        <table:Column width="13rem"><Label text="Actor / role"/><table:template><Text text="{work>actor} · {work>role}"/></table:template></table:Column>
+        <table:Column width="10rem"><Label text="Outcome"/><table:template><ObjectStatus text="{work>outcome}" state="{work>auditState}"/></table:template></table:Column>
+        <table:Column width="32rem"><Label text="Details"/><table:template><Text text="{work>details}"/></table:template></table:Column>
+        <table:Column width="20rem"><Label text="Correlation ID"/><table:template><Text text="{work>correlationID}"/></table:template></table:Column>
+      </table:columns>
+    </table:Table></VBox></content>
+  </Page>
+</mvc:View>

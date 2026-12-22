@@ -1,0 +1,33 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" xmlns:core="sap.ui.core" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Customer Invoices" class="workspacePage">
+    <subHeader><Toolbar><SearchField id="invoiceSearch" width="15rem" placeholder="Invoice, customer, UEN" liveChange="onSearch"/><Input id="companyFilter" width="7rem" placeholder="Company" liveChange="onSearch"/><Select id="eligibilityFilter" width="11rem" change="onSearch"><core:Item key="" text="All eligibility"/><core:Item key="Eligible" text="Eligible"/><core:Item key="Not Registered" text="Not Registered"/><core:Item key="Unsupported Capability" text="Unsupported"/><core:Item key="Not yet verified" text="Not verified"/></Select><Select id="statusFilter" width="10rem" change="onSearch"><core:Item key="" text="All transmission"/><core:Item key="Not Sent" text="Not Sent"/><core:Item key="Submitted" text="Submitted"/><core:Item key="Delivered" text="Delivered"/><core:Item key="Rejected" text="Rejected"/><core:Item key="Outcome Unknown" text="Unknown"/></Select><Select id="paymentFilter" width="9rem" change="onSearch"><core:Item key="" text="All payments"/><core:Item key="Unpaid" text="Unpaid"/><core:Item key="Partially Paid" text="Partial"/><core:Item key="Paid" text="Paid"/><core:Item key="Overdue" text="Overdue"/></Select><ToolbarSpacer/><ObjectStatus text="Mock SAP S/4HANA · Peppol" state="Information"/></Toolbar></subHeader>
+    <headerContent><HBox class="dateFilters" alignItems="Center"><Label text="Invoice date from"/><DatePicker id="dateFromFilter" width="9rem" displayFormat="yyyy-MM-dd" change="onSearch"/><Label text="to"/><DatePicker id="dateToFilter" width="9rem" displayFormat="yyyy-MM-dd" change="onSearch"/></HBox></headerContent>
+    <content><VBox class="pageContent">
+      <MessageStrip text="Eligibility, validation, transmission, delivery, and payment are separate states. Accepted provider submissions cannot be sent again. Payment is refreshed from mock SAP clearing data." type="Information" showIcon="true" class="sapUiSmallMarginBottom"/>
+      <OverflowToolbar>
+        <Button text="Retrieve from SAP" icon="sap-icon://download" press="onAction"/><Button text="Check eligibility" icon="sap-icon://sys-enter-2" press="onAction"/><Button text="Validate" icon="sap-icon://validate" press="onAction"/><Button text="Send to Peppol" icon="sap-icon://outbox" type="Emphasized" press="onAction"/><Button text="Refresh transmission" icon="sap-icon://synchronize" press="onAction"/><Button text="Refresh payment" icon="sap-icon://money-bills" press="onAction"/><Button text="Reprocess eligible failures" icon="sap-icon://reset" press="onAction"/><Button text="Export CSV" icon="sap-icon://excel-attachment" press="onExport"/>
+      </OverflowToolbar>
+      <table:Table id="invoiceTable" rows="{work>/rows}" selectionMode="MultiToggle" selectionBehavior="RowSelector" visibleRowCount="14" rowSelectionChange="onSelectionChange" enableColumnReordering="true" alternateRowColors="true" class="invoiceTable">
+        <table:columns>
+          <table:Column width="7rem"><Label text="Company code"/><table:template><Text text="{work>companyCode}"/></table:template></table:Column>
+          <table:Column width="8rem"><Label text="Invoice number"/><table:template><Link text="{work>invoiceNumber}" press="onViewDetails"/></table:template></table:Column>
+          <table:Column width="9rem"><Label text="Invoice date"/><table:template><Text text="{work>invoiceDate}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Customer number"/><table:template><Text text="{work>customerNumber}"/></table:template></table:Column>
+          <table:Column width="15rem"><Label text="Customer name"/><table:template><Text text="{work>customerName}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Customer UEN"/><table:template><Text text="{work>customerUen}"/></table:template></table:Column>
+          <table:Column width="13rem"><Label text="Peppol Participant ID"/><table:template><Text text="{work>participantID}"/></table:template></table:Column>
+          <table:Column width="9rem" hAlign="End"><Label text="Net (SGD)"/><table:template><Text text="{work>netAmount}"/></table:template></table:Column>
+          <table:Column width="9rem" hAlign="End"><Label text="Tax (SGD)"/><table:template><Text text="{work>taxAmount}"/></table:template></table:Column>
+          <table:Column width="10rem" hAlign="End"><Label text="Gross (SGD)"/><table:template><Text text="{work>grossAmount}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Due date"/><table:template><Text text="{work>dueDate}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Eligibility"/><table:template><ObjectStatus text="{work>eligibilityStatus}" state="{work>eligibilityState}"/></table:template></table:Column>
+          <table:Column width="9rem"><Label text="Validation"/><table:template><ObjectStatus text="{work>validationStatus}" state="{work>validationState}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Transmission"/><table:template><ObjectStatus text="{work>transmissionStatus}" state="{work>transmissionState}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Payment"/><table:template><ObjectStatus text="{work>paymentStatus}" state="{work>paymentState}"/></table:template></table:Column>
+          <table:Column width="16rem"><Label text="Provider reference"/><table:template><Text text="{work>providerReference}"/></table:template></table:Column>
+          <table:Column width="13rem"><Label text="Updated"/><table:template><Text text="{work>lastUpdatedAt}"/></table:template></table:Column>
+        </table:columns>
+      </table:Table>
+    </VBox></content>
+  </Page>
+</mvc:View>

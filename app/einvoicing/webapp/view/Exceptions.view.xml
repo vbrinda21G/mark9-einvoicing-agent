@@ -1,0 +1,21 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Exception Management" class="workspacePage">
+    <subHeader><Toolbar><SearchField id="exceptionSearch" placeholder="Invoice, partner, category" width="24rem" liveChange="onSearch"/><ToolbarSpacer/><ObjectStatus text="Unknown outcomes are blocked from retry" state="Warning"/></Toolbar></subHeader>
+    <content><VBox class="pageContent"><MessageStrip text="Retry history and audit are maintained by the backend. Manual handling requires mandatory remarks. Unknown transmission outcomes must be reconciled before any retry." type="Warning" showIcon="true"/><OverflowToolbar><Button text="View error details" icon="sap-icon://message-error" press="onViewException"/><Button text="Revalidate" icon="sap-icon://validate" press="onAction"/><Button text="Reprocess eligible failures" icon="sap-icon://reset" press="onAction"/><Button text="Mark manually handled" icon="sap-icon://complete" press="onMarkHandled"/><Button text="Transaction history" icon="sap-icon://activity-items" press="onViewHistory"/><Button text="Ask AI Assistant" icon="sap-icon://da" press="onAskAboutException"/></OverflowToolbar>
+      <table:Table id="exceptionTable" rows="{work>/rows}" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCount="18" alternateRowColors="true">
+        <table:columns>
+          <table:Column width="11rem"><Label text="Invoice number"/><table:template><Link text="{work>invoiceNumber}" press="onViewException"/></table:template></table:Column>
+          <table:Column width="17rem"><Label text="Business partner"/><table:template><Text text="{work>businessPartner}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Direction"/><table:template><Text text="{work>direction}"/></table:template></table:Column>
+          <table:Column width="18rem"><Label text="Exception category"/><table:template><ObjectStatus text="{work>category}" state="Error"/></table:template></table:Column>
+          <table:Column width="24rem"><Label text="Error description"/><table:template><Text text="{work>errorDescription}"/></table:template></table:Column>
+          <table:Column width="25rem"><Label text="Recommended resolution"/><table:template><Text text="{work>recommendation}"/></table:template></table:Column>
+          <table:Column width="12rem"><Label text="Responsible role"/><table:template><Text text="{work>responsibleRole}"/></table:template></table:Column>
+          <table:Column width="15rem"><Label text="Failed timestamp"/><table:template><Text text="{work>failedAt}"/></table:template></table:Column>
+          <table:Column width="8rem"><Label text="Retries"/><table:template><Text text="{work>retryHistory}"/></table:template></table:Column>
+          <table:Column width="12rem"><Label text="Current status"/><table:template><ObjectStatus text="{work>currentStatus}" state="{work>exceptionState}"/></table:template></table:Column>
+        </table:columns>
+      </table:Table>
+    </VBox></content>
+  </Page>
+</mvc:View>

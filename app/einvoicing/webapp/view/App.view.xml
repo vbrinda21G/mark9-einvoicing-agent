@@ -1,0 +1,58 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:tnt="sap.tnt" xmlns:core="sap.ui.core" controllerName="mark9.einvoicing.controller.App">
+  <HBox class="appShell" fitContainer="true">
+    <tnt:ToolPage id="toolPage" sideExpanded="true" class="mark9ToolPage">
+      <tnt:header>
+        <tnt:ToolHeader>
+          <Button icon="sap-icon://menu2" type="Transparent" press="onToggleSide" tooltip="Collapse navigation" />
+          <core:Icon src="sap-icon://document-text" color="#ffffff" class="brandMark" />
+          <Title text="Mark9" level="H1" class="brandTitle" />
+          <Text text="Electronic Invoice Management Agent" class="brandSubtitle" />
+          <ToolbarSpacer />
+          <ObjectStatus text="OFFLINE DEMO" state="Information" class="demoBadge" />
+          <Button icon="sap-icon://discussion-2" text="AI Assistant" type="Transparent" press="onToggleAssistant" tooltip="Toggle AI Assistant" />
+          <Avatar initials="DF" displaySize="XS" tooltip="Demo Finance User" />
+        </tnt:ToolHeader>
+      </tnt:header>
+      <tnt:sideContent>
+        <tnt:SideNavigation expanded="true" itemSelect="onNavigationSelect">
+          <tnt:NavigationList>
+            <tnt:NavigationListItem text="Executive Dashboard" icon="sap-icon://home" key="Dashboard" />
+            <tnt:NavigationListItem text="Customer Invoices" icon="sap-icon://outbox" key="CustomerInvoices" />
+            <tnt:NavigationListItem text="Supplier Invoices" icon="sap-icon://inbox" key="SupplierInvoices" />
+            <tnt:NavigationListItem text="Peppol Readiness" icon="sap-icon://checklist" key="Readiness" />
+            <tnt:NavigationListItem text="Exception Management" icon="sap-icon://alert" key="Exceptions" />
+            <tnt:NavigationListItem text="Transaction Audit Trail" icon="sap-icon://activity-items" key="Audit" />
+            <tnt:NavigationListItem text="Rules &amp; Configuration" icon="sap-icon://action-settings" key="Rules" />
+            <tnt:NavigationListItem text="AI Invoice Assistant" icon="sap-icon://da" key="Assistant" />
+          </tnt:NavigationList>
+        </tnt:SideNavigation>
+      </tnt:sideContent>
+      <tnt:mainContents>
+        <App id="mainApp" class="mainWorkspace" />
+      </tnt:mainContents>
+    </tnt:ToolPage>
+    <VBox id="assistantPanel" class="assistantPanel" width="21rem" visible="true">
+      <Toolbar class="assistantHeader">
+        <core:Icon src="sap-icon://da" color="#0a6ed1" />
+        <Title text="Invoice Assistant" level="H4" />
+        <ToolbarSpacer />
+        <Button icon="sap-icon://decline" type="Transparent" press="onToggleAssistant" tooltip="Collapse assistant" />
+      </Toolbar>
+      <MessageStrip text="Offline simulation · Read-only · Responses use current demo records." type="Information" showIcon="true" />
+      <ScrollContainer vertical="true" height="100%" class="assistantBody">
+        <VBox id="chatHistory" class="chatHistory">
+          <Text text="Ask about invoice status, payments, routing, eligibility, or exceptions." class="assistantWelcome" />
+        </VBox>
+      </ScrollContainer>
+      <VBox class="samplePrompts">
+        <Button text="How many invoices have been sent to Peppol?" type="Transparent" press="onSamplePrompt" />
+        <Button text="Show all overdue customer payments." type="Transparent" press="onSamplePrompt" />
+        <Button text="Which supplier invoices are pending processing?" type="Transparent" press="onSamplePrompt" />
+      </VBox>
+      <HBox class="assistantComposer" alignItems="Center">
+        <Input id="assistantInput" placeholder="Ask a question..." submit="onAskAssistant" width="100%" />
+        <Button icon="sap-icon://paper-plane" type="Emphasized" press="onAskAssistant" tooltip="Send question" />
+      </HBox>
+    </VBox>
+  </HBox>
+</mvc:View>

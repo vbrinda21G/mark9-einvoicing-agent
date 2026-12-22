@@ -1,0 +1,34 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" xmlns:core="sap.ui.core" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Supplier Invoices" class="workspacePage">
+    <subHeader><Toolbar><SearchField id="supplierSearch" width="20rem" placeholder="Invoice, supplier, PO" liveChange="onSearch"/><Select id="destinationFilter" width="12rem" change="onSearch"><core:Item key="" text="All destinations"/><core:Item key="Esker" text="Esker"/><core:Item key="SAP S/4HANA" text="SAP S/4HANA"/><core:Item key="Unassigned" text="Unassigned"/></Select><ToolbarSpacer/><ObjectStatus text="Mock Peppol inbound" state="Information"/></Toolbar></subHeader>
+    <content><VBox class="pageContent">
+      <MessageStrip text="Supplier invoices are routed exclusively to Esker or SAP S/4HANA. Direct SAP processing simulates invoice parking only; no financial posting occurs." type="Information" showIcon="true" class="sapUiSmallMarginBottom"/>
+      <OverflowToolbar><Button text="Retrieve from Peppol" icon="sap-icon://download" press="onAction"/><Button text="Validate selected" icon="sap-icon://validate" press="onAction"/><Select id="routeDestination" width="11rem"><core:Item key="" text="Use recommended"/><core:Item key="Esker" text="Override: Esker"/><core:Item key="SAP S/4HANA" text="Override: SAP"/></Select><Button text="Process selected" icon="sap-icon://process" type="Emphasized" press="onAction"/><Button text="Refresh processing" icon="sap-icon://synchronize" press="onAction"/><Button text="Reprocess failures" icon="sap-icon://reset" press="onAction"/><Button text="Download sample XML" icon="sap-icon://download-from-cloud" press="onDownloadXml"/></OverflowToolbar>
+      <table:Table id="supplierTable" rows="{work>/rows}" selectionMode="MultiToggle" selectionBehavior="RowSelector" visibleRowCount="14" alternateRowColors="true" class="invoiceTable">
+        <table:columns>
+          <table:Column width="10rem"><Label text="Supplier invoice"/><table:template><Link text="{work>invoiceNumber}" press="onViewDetails"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Supplier number"/><table:template><Text text="{work>supplierNumber}"/></table:template></table:Column>
+          <table:Column width="16rem"><Label text="Supplier name"/><table:template><Text text="{work>supplierName}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Supplier UEN"/><table:template><Text text="{work>supplierUen}"/></table:template></table:Column>
+          <table:Column width="14rem"><Label text="Peppol Participant ID"/><table:template><Text text="{work>participantID}"/></table:template></table:Column>
+          <table:Column width="16rem"><Label text="Buyer legal entity"/><table:template><Text text="{work>buyerLegalEntity}"/></table:template></table:Column>
+          <table:Column width="8rem"><Label text="Company"/><table:template><Text text="{work>companyCode}"/></table:template></table:Column>
+          <table:Column width="9rem"><Label text="Invoice date"/><table:template><Text text="{work>invoiceDate}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Received"/><table:template><Text text="{work>receivedAt}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="PO number"/><table:template><Text text="{work>purchaseOrderNumber}"/></table:template></table:Column>
+          <table:Column width="8rem"><Label text="Type"/><table:template><Text text="{work>invoiceType}"/></table:template></table:Column>
+          <table:Column width="10rem" hAlign="End"><Label text="Net SGD"/><table:template><Text text="{work>netAmount}"/></table:template></table:Column>
+          <table:Column width="10rem" hAlign="End"><Label text="Tax SGD"/><table:template><Text text="{work>taxAmount}"/></table:template></table:Column>
+          <table:Column width="11rem" hAlign="End"><Label text="Gross SGD"/><table:template><Text text="{work>grossAmount}"/></table:template></table:Column>
+          <table:Column width="10rem"><Label text="Validation"/><table:template><ObjectStatus text="{work>validationStatus}" state="{work>validationState}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Recommended"/><table:template><Text text="{work>recommendedDestination}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Confirmed route"/><table:template><Text text="{work>confirmedDestination}"/></table:template></table:Column>
+          <table:Column width="11rem"><Label text="Processing"/><table:template><ObjectStatus text="{work>processingStatus}" state="{work>processingState}"/></table:template></table:Column>
+          <table:Column width="14rem"><Label text="Peppol message ref"/><table:template><Text text="{work>peppolMessageReference}"/></table:template></table:Column>
+          <table:Column width="13rem"><Label text="Esker reference"/><table:template><Text text="{work>eskerReference}"/></table:template></table:Column>
+          <table:Column width="13rem"><Label text="SAP parked ref"/><table:template><Text text="{work>sapInvoiceReference}"/></table:template></table:Column>
+        </table:columns>
+      </table:Table>
+    </VBox></content>
+  </Page>
+</mvc:View>

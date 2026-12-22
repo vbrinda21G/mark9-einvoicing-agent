@@ -1,0 +1,24 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "mark9.einvoicing",
+    "type": "application",
+    "title": "Mark9 Electronic Invoice Management Agent",
+    "description": "Offline simulated Singapore e-invoicing operations demo.",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "einvoicing": {
+        "uri": "/odata/v4/einvoicing/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0", "localUri": "localService/metadata.xml" }
+      }
+    }
+  },
+  "sap.ui": { "technology": "UI5", "deviceTypes": { "desktop": true, "tablet": true, "phone": true } },
+  "sap.ui5": {
+    "dependencies": { "minUI5Version": "1.120.0", "libs": { "sap.m": {}, "sap.f": {}, "sap.tnt": {}, "sap.ui.layout": {}, "sap.ui.table": {} } },
+    "rootView": { "viewName": "mark9.einvoicing.view.App", "type": "XML", "id": "app", "async": true },
+    "resourceRoots": { "mark9.einvoicing": "./" },
+    "contentDensities": { "compact": true, "cozy": true }
+  }
+}

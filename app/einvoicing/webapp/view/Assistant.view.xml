@@ -1,0 +1,14 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="AI Invoice Assistant · Offline Simulation" class="workspacePage">
+    <content><VBox class="pageContent assistantPage">
+      <MessageStrip text="Rule-based natural-language query engine · Read-only · No external LLM calls. Answers query the live demo database and include supporting invoice references." type="Information" showIcon="true"/>
+      <Title text="Try a sample question" level="H2" class="sectionTitle"/>
+      <FlexBox wrap="Wrap" items="{prompts>/items}" class="promptCards">
+        <Button text="{prompts>text}" icon="sap-icon://search" type="Transparent" press="onChoosePrompt" class="promptCard"/>
+      </FlexBox>
+      <Panel headerText="How this assistant works" class="sectionPanel">
+        <VBox><Text text="The assistant reads current customer and supplier invoice records, computes count and gross SGD totals, and returns invoice references. Its scope is read-only. Actions such as transmission, payment simulation, or exception handling remain explicit and separately confirmed." wrapping="true"/><Text text="It distinguishes submitted, delivered, and paid. A Peppol acknowledgement does not clear an accounts-receivable item; payment state is refreshed only from the mock SAP S/4HANA clearing source." wrapping="true" class="sapUiSmallMarginTop"/></VBox>
+      </Panel>
+    </VBox></content>
+  </Page>
+</mvc:View>

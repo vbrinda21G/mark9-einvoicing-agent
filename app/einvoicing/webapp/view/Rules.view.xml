@@ -1,0 +1,16 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:table="sap.ui.table" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Business Rules &amp; Demo Configuration" class="workspacePage">
+    <content><VBox class="pageContent">
+      <MessageStrip text="Rules are maintained in CAP and enforced server-side. This workspace is an offline demo; scenario controls are auditable and never call external services." type="Information" showIcon="true"/>
+      <Panel headerText="Routing and validation rules" class="sectionPanel"><OverflowToolbar><ToolbarSpacer/><Button text="Save selected rule" icon="sap-icon://save" press="onSaveRule"/></OverflowToolbar>
+        <table:Table id="rulesTable" rows="{work>/rows}" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCount="8">
+          <table:columns><table:Column width="15rem"><Label text="Rule"/><table:template><Text text="{work>title}"/></table:template></table:Column><table:Column width="17rem"><Label text="Key"/><table:template><Text text="{work>ruleKey}"/></table:template></table:Column><table:Column width="35rem"><Label text="Description"/><table:template><Text text="{work>description}"/></table:template></table:Column><table:Column width="9rem"><Label text="Enabled"/><table:template><CheckBox selected="{work>enabled}"/></table:template></table:Column><table:Column width="12rem"><Label text="Company code"/><table:template><Text text="{work>companyCode}"/></table:template></table:Column><table:Column width="15rem"><Label text="Destination"/><table:template><Select selectedKey="{work>destination}"><core:Item xmlns:core="sap.ui.core" key="Esker" text="Esker"/><core:Item xmlns:core="sap.ui.core" key="SAP S/4HANA" text="SAP S/4HANA"/></Select></table:template></table:Column></table:columns>
+        </table:Table>
+      </Panel>
+      <Panel headerText="Demonstration control panel" class="sectionPanel">
+        <HBox wrap="Wrap" alignItems="Center" class="demoControls"><Label text="Provider scenario:"/><Select id="scenarioSelect" width="15rem"><core:Item xmlns:core="sap.ui.core" key="success" text="Success"/><core:Item xmlns:core="sap.ui.core" key="provider-rejection" text="Provider rejection"/><core:Item xmlns:core="sap.ui.core" key="connectivity-failure" text="Connectivity failure / unknown"/></Select><Button text="Apply scenario" icon="sap-icon://accept" press="onSetScenario"/><Button text="Simulate incoming invoice" icon="sap-icon://inbox" press="onSimulateIncoming"/><Button text="Reset demo data" icon="sap-icon://reset" type="Reject" press="onResetDemo"/></HBox>
+        <Text text="Use ‘Simulate payment receipt’ from customer invoice details, then refresh payment status. Direct SAP supplier routing parks an invoice; it never posts a financial document." class="mutedText"/>
+      </Panel>
+    </VBox></content>
+  </Page>
+</mvc:View>

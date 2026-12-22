@@ -1,0 +1,48 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:core="sap.ui.core" controllerName="mark9.einvoicing.controller.Screen">
+  <Page title="Executive Dashboard" showNavButton="false" class="workspacePage">
+    <content>
+      <VBox class="pageContent">
+        <MessageStrip text="Demo figures are calculated live from the current database. ‘Sent’ can overlap with delivered, paid, or subsequently rejected invoices. Payment state comes separately from simulated SAP clearing records." type="Information" showIcon="true" class="sapUiSmallMarginBottom" />
+        <Title text="Customer invoices · Outbound" level="H2" class="sectionTitle" />
+        <f:GridContainer items="{dash>/kpisOutbound}" class="kpiGrid">
+          <f:layout><f:GridContainerSettings rowSize="6rem" columnSize="14rem" gap="0.75rem" /></f:layout>
+          <GenericTile header="{dash>title}" subheader="Customer worklist" frameType="OneByOne" press="onKpiPress" class="kpiTile">
+            <customData><core:CustomData key="code" value="{dash>code}" /></customData>
+            <TileContent footer="SGD {dash>totalSGD}">
+              <NumericContent value="{dash>count}" valueColor="{dash>tileColor}" />
+            </TileContent>
+          </GenericTile>
+        </f:GridContainer>
+        <Title text="Supplier invoices · Inbound" level="H2" class="sectionTitle" />
+        <f:GridContainer items="{dash>/kpisInbound}" class="kpiGrid">
+          <f:layout><f:GridContainerSettings rowSize="6rem" columnSize="14rem" gap="0.75rem" /></f:layout>
+          <GenericTile header="{dash>title}" subheader="Supplier worklist" frameType="OneByOne" press="onKpiPress" class="kpiTile">
+            <customData><core:CustomData key="code" value="{dash>code}" /></customData>
+            <TileContent footer="SGD {dash>totalSGD}"><NumericContent value="{dash>count}" valueColor="{dash>tileColor}" /></TileContent>
+          </GenericTile>
+        </f:GridContainer>
+        <HBox wrap="Wrap" class="dashboardCharts">
+          <Panel headerText="Customer transmission status" class="chartPanel">
+            <List items="{dash>/customerStatuses}" showSeparators="Inner"><CustomListItem><HBox justifyContent="SpaceBetween"><Text text="{dash>status}"/><ObjectStatus text="{dash>count}" state="Information"/></HBox></CustomListItem></List>
+          </Panel>
+          <Panel headerText="Supplier routing distribution" class="chartPanel">
+            <List items="{dash>/supplierRouting}" showSeparators="Inner"><CustomListItem><HBox justifyContent="SpaceBetween"><Text text="{dash>destination}"/><ObjectStatus text="{dash>count}" state="Success"/></HBox></CustomListItem></List>
+          </Panel>
+          <Panel headerText="Processing trend · demo batches" class="chartPanel">
+            <List items="{dash>/trends}" showSeparators="Inner"><CustomListItem><HBox justifyContent="SpaceBetween"><Text text="{dash>period}"/><Text text="Outbound {dash>outbound} · Inbound {dash>inbound}"/></HBox></CustomListItem></List>
+          </Panel>
+          <Panel headerText="Outstanding aging" class="chartPanel">
+            <List items="{dash>/aging}" showSeparators="Inner"><CustomListItem><HBox justifyContent="SpaceBetween"><Text text="{dash>bucket}"/><ObjectStatus text="{dash>count} invoices" state="Warning"/></HBox></CustomListItem></List>
+          </Panel>
+          <Panel headerText="Provider rejection reasons" class="chartPanel">
+            <List items="{dash>/rejectionReasons}" noDataText="No rejection reasons in current data"><CustomListItem><HBox justifyContent="SpaceBetween"><Text text="{dash>reason}"/><ObjectStatus text="{dash>count}" state="Error"/></HBox></CustomListItem></List>
+          </Panel>
+          <Panel headerText="Recent transaction activity" class="chartPanel">
+            <List items="{dash>/recentActivity}" noDataText="No recent events"><CustomListItem><VBox><Text text="{dash>eventType}"/><Text text="{dash>details}" class="mutedText"/></VBox></CustomListItem></List>
+          </Panel>
+        </HBox>
+      </VBox>
+    </content>
+    <footer><Toolbar><ToolbarSpacer/><Button text="Refresh dashboard" icon="sap-icon://refresh" press="onRefresh"/></Toolbar></footer>
+  </Page>
+</mvc:View>

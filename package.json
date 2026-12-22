@@ -1,0 +1,64 @@
+{
+  "name": "mark9-einvoicing-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/approuter": "^20",
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "setup": "cds deploy --to sqlite:db/demo.sqlite",
+    "prestart": "cds deploy --to sqlite:db/demo.sqlite",
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "build": "cds build --production",
+    "test": "node --test",
+    "start:approuter": "node node_modules/@sap/approuter/approuter.js"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "db/demo.sqlite"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "demo.finance": {
+            "password": "demo",
+            "roles": [
+              "FinanceUser",
+              "FinanceViewer"
+            ]
+          },
+          "demo.ap": {
+            "password": "demo",
+            "roles": [
+              "APProcessor",
+              "FinanceViewer"
+            ]
+          },
+          "demo.admin": {
+            "password": "demo",
+            "roles": [
+              "DemoAdmin",
+              "FinanceUser",
+              "APProcessor",
+              "FinanceViewer"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
